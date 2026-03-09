@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API 测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .result {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #666;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 Subdomain Manager API 测试</h1>
+    
+    <div class="test-section">
+        <h2>1. 测试 API 连接</h2>
+        <button onclick="testConnection()">测试连接</button>
+        <div id="connection-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. 用户注册</h2>
+        <button onclick="testRegister()">注册新用户</button>
+        <div id="register-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. 用户登录</h2>
+        <button onclick="testLogin()">登录</button>
+        <div id="login-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. 申请域名</h2>
+        <button onclick="testApplyDomain()">申请域名</button>
+        <div id="apply-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. 查看域名列表</h2>
+        <button onclick="testListDomains()">查看域名</button>
+        <div id="list-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>6. 管理员登录</h2>
+        <p>用户名: admin@example.com | 密码: admin123</p>
+        <button onclick="testAdminLogin()">管理员登录</button>
+        <div id="admin-login-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>7. 查看统计数据</h2>
+        <button onclick="testAdminStats()">查看统计</button>
+        <div id="stats-result" class="result"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:8787';
+        let userToken = '';
+        let adminToken = '';
+
+        async function testConnection() {
+            const result = document.getElementById('connection-result');
+            try {
+                const response = await fetch(`${API_URL}/`);
+                const data = await response.json();
+                result.innerHTML = `<span class="success">✓ 连接成功！</span>\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ 连接失败：${error.message}</span>`;
+            }
+        }
+
+        async function testRegister() {
+            const result = document.getElementById('register-result');
+            const username = 'testuser' + Date.now();
+            const email = `test${Date.now()}@example.com`;
+            
+            try {
+                const response = await fetch(`${API_URL}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: 'password123'
+                    })
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    userToken = data.token;
+                    result.innerHTML = `<span class="success">✓ 注册成功！</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    result.innerHTML = `<span class="error">✗ 注册失败</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ 请求失败：${error.message}</span>`;
+            }
+        }
+
+        async function testLogin() {
+            const result = document.getElementById('login-result');
+            
+            try {
+                const response = await fetch(`${API_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'test@example.com',
+                        password: 'password123'
+                    })
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    userToken = data.token;
+                    result.innerHTML = `<span class="success">✓ 登录成功！</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    result.innerHTML = `<span class="error">✗ 登录失败（请先注册）</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ 请求失败：${error.message}</span>`;
+            }
+        }
+
+        async function testApplyDomain() {
+            const result = document.getElementById('apply-result');
+            
+            if (!userToken) {
+                result.innerHTML = '<span class="error">✗ 请先登录</span>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/domains/apply`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${userToken}`
+                    },
+                    body: JSON.stringify({
+                        prefix: 'mysite' + Date.now(),
+                        mainDomain: 'example.com'
+                    })
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    result.innerHTML = `<span class="success">✓ 申请成功！</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    result.innerHTML = `<span class="error">✗ 申请失败</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ 请求失败：${error.message}</span>`;
+            }
+        }
+
+        async function testListDomains() {
+            const result = document.getElementById('list-result');
+            
+            if (!userToken) {
+                result.innerHTML = '<span class="error">✗ 请先登录</span>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/domains/list`, {
+                    headers: {
+                        'Authorization': `Bearer ${userToken}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    result.innerHTML = `<span class="success">✓ 获取成功！</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    result.innerHTML = `<span class="error">✗ 获取失败</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ 请求失败：${error.message}</span>`;
+            }
+        }
+
+        async function testAdminLogin() {
+            const result = document.getElementById('admin-login-result');
+            
+            try {
+                const response = await fetch(`${API_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'admin@example.com',
+                        password: 'admin123'
+                    })
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    adminToken = data.token;
+                    result.innerHTML = `<span class="success">✓ 管理员登录成功！</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    result.innerHTML = `<span class="error">✗ 登录失败</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ 请求失败：${error.message}</span>`;
+            }
+        }
+
+        async function testAdminStats() {
+            const result = document.getElementById('stats-result');
+            
+            if (!adminToken) {
+                result.innerHTML = '<span class="error">✗ 请先以管理员身份登录</span>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/api/admin/stats`, {
+                    headers: {
+                        'Authorization': `Bearer ${adminToken}`
+                    }
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    result.innerHTML = `<span class="success">✓ 获取成功！</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    result.innerHTML = `<span class="error">✗ 获取失败</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                result.innerHTML = `<span class="error">✗ 请求失败：${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>

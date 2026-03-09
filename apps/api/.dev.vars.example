@@ -1,0 +1,2 @@
+JWT_SECRET=dev-secret-key-change-in-production
+CF_API_TOKEN=your-cloudflare-api-token

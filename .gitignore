@@ -1,0 +1,13 @@
+node_modules
+dist
+.turbo
+.env
+.env.local
+.env.production
+.wrangler
+.dev.vars
+*.log
+.DS_Store
+*.sqlite
+*.db
+backup.sql

@@ -1,0 +1,12 @@
+name = "subdomain-manager-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[[ d1_databases ]]
+binding = "DB"
+database_name = "subdomain-manager"
+database_id = "64390f2c-a439-42c0-a80c-5b9c3debfe60"
+
+[vars]
+JWT_SECRET = "your-jwt-secret-change-this"

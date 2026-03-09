@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>创建线上数据库表</title>
+</head>
+<body>
+    <h1>正在创建线上数据库表...</h1>
+    <div id="status"></div>
+    
+    <script>
+        const API_BASE = 'https://subdomain-manager-api.loli5.workers.dev';
+        
+        async function createTable() {
+            const statusDiv = document.getElementById('status');
+            
+            // 提示用户输入token
+            const token = prompt('请输入管理员Token\n\n获取方式：\n1. 登录后台管理页面\n2. 按F12打开开发者工具\n3. 进入 Application > Local Storage\n4. 复制 token 的值');
+            
+            if (!token) {
+                statusDiv.innerHTML = '<p style="color:red;">❌ 需要Token才能继续</p>';
+                return;
+            }
+            
+            try {
+                statusDiv.innerHTML = '<p>⏳ 步骤1/3: 创建表...</p>';
+                
+                // 创建表
+                const createRes = await fetch(`${API_BASE}/api/admin/create-reserved-prefixes-table`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const createData = await createRes.json();
+                
+                if (!createRes.ok || !createData.success) {
+                    throw new Error(createData.error || '创建表失败');
+                }
+                
+                statusDiv.innerHTML += '<p style="color:green;">✅ 表创建成功</p>';
+                statusDiv.innerHTML += '<p>⏳ 步骤2/3: 插入默认数据...</p>';
+                
+                // 插入默认数据
+                const insertRes = await fetch(`${API_BASE}/api/admin/insert-default-reserved-prefixes`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const insertData = await insertRes.json();
+                
+                if (!insertRes.ok || !insertData.success) {
+                    throw new Error(insertData.error || '插入数据失败');
+                }
+                
+                statusDiv.innerHTML += `<p style="color:green;">✅ 成功插入 ${insertData.count} 个默认保留前缀</p>`;
+                statusDiv.innerHTML += '<p>⏳ 步骤3/3: 验证...</p>';
+                
+                // 验证
+                const verifyRes = await fetch(`${API_BASE}/api/admin/reserved-prefixes`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const verifyData = await verifyRes.json();
+                
+                if (!verifyRes.ok || !Array.isArray(verifyData)) {
+                    throw new Error('验证失败');
+                }
+                
+                statusDiv.innerHTML += `<p style="color:green;">✅ 验证成功！当前有 ${verifyData.length} 个保留前缀</p>`;
+                statusDiv.innerHTML += '<h2 style="color:green;">🎉 全部完成！</h2>';
+                statusDiv.innerHTML += '<p>现在可以关闭此页面，刷新后台管理页面使用保留前缀功能了。</p>';
+                
+            } catch (error) {
+                statusDiv.innerHTML += `<p style="color:red;">❌ 错误: ${error.message}</p>`;
+                statusDiv.innerHTML += '<p>请检查Token是否正确，或使用Cloudflare Dashboard手动创建表。</p>';
+            }
+        }
+        
+        // 页面加载后自动执行
+        window.onload = createTable;
+    </script>
+</body>
+</html>

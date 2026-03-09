@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Windows 10 Style - Sharp Corners, Flat Design */
+* {
+  border-radius: 0 !important;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+    'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Windows 10 Button Styles */
+.btn {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid transparent;
+  transition: all 0.1s ease;
+}
+
+.btn:hover {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1) inset !important;
+}
+
+.btn:active {
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2) inset !important;
+}
+
+/* Windows 10 Card Styles */
+.card {
+  border-radius: 0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Windows 10 Input Styles */
+.input,
+.select,
+.textarea {
+  border-radius: 0 !important;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: none !important;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: #0078d4 !important;
+  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2) !important;
+  outline: none;
+}
+
+/* Windows 10 Badge Styles */
+.badge {
+  border-radius: 0 !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Windows 10 Modal Styles */
+.modal-box {
+  border-radius: 0 !important;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Windows 10 Table Styles */
+.table {
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.table thead {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* Windows 10 Accent Color */
+:root {
+  --win10-accent: #0078d4;
+  --win10-accent-hover: #005a9e;
+  --win10-accent-active: #004578;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}

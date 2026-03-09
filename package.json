@@ -1,0 +1,28 @@
+{
+  "name": "subdomain-manager",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:web": "pnpm --filter @subdomain-manager/web dev",
+    "dev:admin": "pnpm --filter @subdomain-manager/admin dev",
+    "dev:api": "pnpm --filter @subdomain-manager/api dev",
+    "build": "turbo run build",
+    "build:web": "pnpm --filter @subdomain-manager/web build",
+    "build:admin": "pnpm --filter @subdomain-manager/admin build",
+    "build:api": "pnpm --filter @subdomain-manager/api build",
+    "deploy": "pnpm run build && pnpm run deploy:all",
+    "deploy:all": "pnpm run deploy:api && pnpm run deploy:web && pnpm run deploy:admin",
+    "deploy:api": "pnpm --filter @subdomain-manager/api deploy",
+    "deploy:web": "pnpm --filter @subdomain-manager/web deploy",
+    "deploy:admin": "pnpm --filter @subdomain-manager/admin deploy",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\""
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "prettier": "^3.2.4",
+    "turbo": "^1.12.0",
+    "typescript": "^5.3.3"
+  }
+}
