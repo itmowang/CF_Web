@@ -1,13 +1,103 @@
-node_modules
-dist
-.turbo
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+.turbo/
+
+# Environment files
 .env
 .env.local
-.env.production
-.wrangler
+.env.development.local
+.env.test.local
+.env.production.local
 .dev.vars
+
+# Logs
+logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Wrangler
+.wrangler/
+wrangler.toml.backup
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
 .DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Documentation (generated/temporary MD files)
+ADMIN_LOGIN_TROUBLESHOOTING.md
+CLOUDFLARE_API_TOKEN_SETUP.md
+CLOUDFLARE_INTEGRATION.md
+DATABASE_SETUP.md
+DEPLOYMENT.md
+DEPLOYMENT_FILES_SUMMARY.txt
+DEPLOYMENT_READY.md
+DEPLOYMENT_SUCCESS.md
+DEPLOYMENT_SUMMARY.md
+DEPLOYMENT_WALKTHROUGH.md
+DEPLOY_QUICK_REFERENCE.md
+DOMAIN_FORM_OPTIMIZATION.md
+DOMAIN_MANAGEMENT_GUIDE.md
+DYNAMIC_DOMAIN_LOADING.md
+FINAL_FIX.md
+FORM_TABLE_OPTIMIZATION_COMPLETE.md
+HOW_TO_LOGIN_ADMIN.md
+LANDING_PAGE_COMPLETE.md
+LAYOUT_OPTIMIZATION_COMPLETE.md
+MIGRATION_COMPLETE.md
+PASSWORD_FIXED.md
+QUICKSTART.md
+QUICK_DEPLOY.md
+QUICK_FIX_RESERVED_PREFIXES.md
+RESERVED_PREFIXES_FEATURE.md
+RUN_THIS_MIGRATION.md
+SAAS_OPTIMIZATION_PLAN.md
+SAAS_STYLE_GUIDE.md
+START_HERE.md
+STATUS.md
+TESTING_GUIDE.md
+UI_IMPROVEMENTS_COMPLETE.md
+UPDATE_2026-03-07.md
+
+# Test/Debug files
+test-*.html
+debug-*.js
+create-*.html
+
+# Database files
 *.sqlite
 *.db
-backup.sql
+
+# Backup files
+*.backup
+*.bak
